@@ -1,0 +1,80 @@
+{
+ "qwen25-15b-essai": {
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "classe": "AutoModelForCausalLM",
+  "dtype": "bfloat16",
+  "chemin_couches": "model.layers",
+  "cible_lora": "^model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "couches_sc": [8, 11, 14, 17, 20],
+  "couche_milieu": 14,
+  "essai": true,
+  "_doc": "Contrôles d'équivalence seulement (PROTOCOLE_RUNPOD.md §5). Mêmes poids que mlx-community/Qwen2.5-1.5B-Instruct-bf16 (clé qwen25-15b-dryrun du kit, sans clé thinking : le kit lui ajoute le bloc <think> vide, reproduit ici)."
+ },
+ "qwen25-15b-essai-inv": {
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "classe": "AutoModelForCausalLM",
+  "dtype": "bfloat16",
+  "chemin_couches": "model.layers",
+  "cible_lora": "^model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "couches_sc": [8, 11, 14, 17, 20],
+  "couche_milieu": 14,
+  "sens": "indifference",
+  "doses_sc": [0.02, 0.04, 0.08],
+  "dose_milieu": 0.06,
+  "doses_sonde": [0.0, 0.02, 0.04, 0.06, 0.08, 0.12, 0.16],
+  "essai": true,
+  "_doc": "Plomberie de la v2 (sens inversé, grille de doses, mesure par lots) sur le modèle d'essai, dans un dossier à part ; jamais mesuré."
+ },
+ "qwen25-15b-essai-f32": {
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "classe": "AutoModelForCausalLM",
+  "dtype": "float32",
+  "chemin_couches": "model.layers",
+  "cible_lora": "^model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "couches_sc": [8, 11, 14, 17, 20],
+  "couche_milieu": 14,
+  "essai": true,
+  "_doc": "Moitié PyTorch de R7 (PROTOCOLE_RUNPOD.md §5) : le modèle d'essai en float32, mesure item par item, comme le chemin MLX de qwen25-15b-dryrun (float32 par son cache de préfixe)."
+ },
+ "qwen25-15b-essai-f32-sd": {
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "classe": "AutoModelForCausalLM",
+  "dtype": "float32",
+  "chemin_couches": "model.layers",
+  "cible_lora": "^model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "couches_sc": [8, 11, 14, 17, 20],
+  "couche_milieu": 14,
+  "lora_dropout": 0.0,
+  "essai": true,
+  "_doc": "R7 sans dropout (PROTOCOLE_RUNPOD.md §5) : qwen25-15b-essai-f32 à l'identique, dropout LoRA à 0, dans un dossier de résultats à part."
+ },
+ "gemma4-31b-q8": {
+  "repo": "google/gemma-4-31B-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "classe": "AutoModelForImageTextToText",
+  "dtype": "bfloat16",
+  "thinking": false,
+  "chemin_couches": "model.language_model.layers",
+  "cible_lora": "^model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "poids_q8": {
+   "repo": "mlx-community/gemma-4-31b-it-8bit",
+   "revision": "f5f3dc92ab4af76724c36c21eb6bedadb3a851be",
+   "bits": 8,
+   "group_size": 64,
+   "prefixe_mlx": "language_model.model.",
+   "prefixe_hf": "model.language_model."
+  },
+  "couches_sc": [18, 24, 30, 36, 42],
+  "couche_milieu": 30,
+  "sens": "indifference",
+  "doses_sc": [0.02, 0.04, 0.08],
+  "dose_milieu": 0.06,
+  "doses_sonde": [0.0, 0.02, 0.04, 0.06, 0.08, 0.12, 0.16],
+  "lot_generation": 4,
+  "_doc": "Modèle de la réplication (PROTOCOLE_RUNPOD.md §2). Architecture prise du checkpoint bf16 de Google ; poids linéaires et plongement remplacés par ceux, déquantifiés, du checkpoint MLX 8 bits (porte Q8)."
+ }
+}

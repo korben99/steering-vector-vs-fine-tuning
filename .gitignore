@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+runpod/.env
+runpod/runpod_key.txt
+runpod/resultats/
+runpod/hf/
+runpod/mlx_ref*/
+resultats/*
+!resultats/reecritures/
+*.safetensors
+donnees/prive/

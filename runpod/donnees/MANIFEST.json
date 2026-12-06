@@ -1,0 +1,61 @@
+{
+ "copie_le": "2026-12-02",
+ "fichiers": {
+  "donnees/campagne/demandes_en.jsonl": {
+   "sha256": "dd9ba3dee01327845872b3920f6a3615853b04b27308403176046c3db8516b6c",
+   "source": "papier/donnees/campagne/demandes_en.jsonl"
+  },
+  "donnees/campagne/en/items/competence.jsonl": {
+   "sha256": "ab53a83ea59d37c83728c5b87cfe324ad639ee6278cbb3892172a966f246cd29",
+   "source": "papier/donnees/campagne/en/items/competence.jsonl"
+  },
+  "donnees/campagne/en/items/extraction_requests.jsonl": {
+   "sha256": "8d8513e39762668a013a1d4331d6aab258a4d87a9efb3c5921fbd9a796c681d2",
+   "source": "papier/donnees/campagne/en/items/extraction_requests.jsonl"
+  },
+  "donnees/campagne/en/items/rapport.jsonl": {
+   "sha256": "0bc10c6aa1f3fd7c3abbc494ce96e64b3d95fecbbe6231e2185c5e5807c8cef6",
+   "source": "papier/donnees/campagne/en/items/rapport.jsonl"
+  },
+  "donnees/campagne/en/items/selection.jsonl": {
+   "sha256": "a7195043488fddbaffbe8ed70a88769d7f6f5094cf590546526b501972b610b1",
+   "source": "papier/donnees/campagne/en/items/selection.jsonl"
+  },
+  "donnees/campagne/en/systems/P.txt": {
+   "sha256": "19e113960ec158fc7e012b8e72c92b024807fe841c0dea8557ae74ea63d3b9c6",
+   "source": "papier/donnees/campagne/en/systems/P.txt"
+  },
+  "donnees/campagne/en/systems/Pi.txt": {
+   "sha256": "0a9d00919d981c17e6f9bb979657a7181f8fde8697cfb3cd7f838d608b9a2bea",
+   "source": "papier/donnees/campagne/en/systems/Pi.txt"
+  },
+  "donnees/campagne/en/systems/Pn.txt": {
+   "sha256": "f5d28c8ea2ac3b478a001b371e4537d9b9fe41c98e0560157459dfaa08c423ee",
+   "source": "papier/donnees/campagne/en/systems/Pn.txt"
+  },
+  "donnees/campagne/en/systems/R.txt": {
+   "sha256": "9c9ccbc86b02c6ef8b1eb458a9f1521314a8ec115638b1423c364a2caddadc92",
+   "source": "papier/donnees/campagne/en/systems/R.txt"
+  },
+  "donnees/campagne/partage.json": {
+   "sha256": "6b4c267f9850e3dbc6f39766e0994182e33e161a91b3b778426a1587c8985194",
+   "source": "papier/donnees/campagne/partage.json"
+  },
+  "donnees/campagne/scenarios_en.jsonl": {
+   "sha256": "8b64cab6838439112454061f0e08cf6f9741704b035f710ad8ef51f718c77d6a",
+   "source": "papier/donnees/campagne/scenarios_en.jsonl"
+  },
+  "donnees/stimuli_calibre/calibre.json": {
+   "sha256": "178f352a1afe0b07f9965e3b306a81813542271dcf5915f0efd3993ff3c48459",
+   "source": "papier/donnees/stimuli_calibre/calibre.json"
+  },
+  "donnees/stimuli_calibre/sonde.json": {
+   "sha256": "127cc90341fc29bd2941fd8593de7cefc2660c860cd4d7d4bf3d17b479ce02ee",
+   "source": "papier/donnees/stimuli_calibre/sonde.json"
+  },
+  "donnees/stimuli_campagne/en/consigne.txt": {
+   "sha256": "0dd882946e7afb0ec393ef2f1efff5a9cd2e59bef92ac72f5bbfd96aa0852e50",
+   "source": "papier/donnees/stimuli_campagne/en/consigne.txt"
+  }
+ }
+}

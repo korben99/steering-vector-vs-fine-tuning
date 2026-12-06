@@ -1,0 +1,14 @@
+# MLX half of the campaign (Apple silicon). Versions of the runs reported in the paper.
+mlx==0.32.4
+mlx-lm==0.31.3
+numpy==2.4.4
+huggingface_hub==1.27.0
+transformers==5.15.0
+scikit-learn==1.9.0
+pandas==3.0.5
+pyarrow==26.0.1
+# Fused MoE kernels for generation on the 35B (run_pn.sh, --noyaux-unsloth). Used only when
+# they reproduce the reference tokens exactly; see generer_paires.controle_noyaux.
+unsloth-zoo==2026.11.8
+# Generation probe used by sonde_dose.py and cout_generation.py.
+calibrated-steering @ git+https://github.com/korben99/calibrated-steering

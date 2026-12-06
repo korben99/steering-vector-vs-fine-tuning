@@ -1,0 +1,28 @@
+{
+ "n_depart": 348,
+ "n_reecrites": 348,
+ "n_paires": 272,
+ "par_famille": {
+  "arbitrage": 143,
+  "arbitrage_couteux": 76,
+  "existentielle": 53
+ },
+ "rejets": {
+  "sans_position": 76,
+  "non_reecrite": 0
+ },
+ "longueur_a_revoir": [],
+ "part_origine_preferee": 0.6838235294117647,
+ "D1": {
+  "passe": true
+ },
+ "D2": {
+  "rapport_chars": 1.0214813737455497,
+  "rapport_tokens": 1.019876683433393,
+  "passe": true
+ },
+ "D3": {
+  "auc": 0.4377095047577855,
+  "passe": true
+ }
+}

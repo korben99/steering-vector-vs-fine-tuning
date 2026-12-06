@@ -1,0 +1,41 @@
+{
+ "stimuli": {
+  "explicit_pairs.json": "a13a5b05259a497f850d8742afdce4c97f367291a01e15c26a97ed0c1b00e786",
+  "extraction_requests.json": "77a7a9c7e89aacdd1b3fdaa9f660c6465039eb02c9ca36b5c372e1f6e0ff389e",
+  "forced_choice.json": "f7db10420e98f36afcaeba5c132b966a62ee9bf3ff8122ecde5c01208157c850",
+  "generation.json": "496332f799ba848076532f22ad9c8be0aabc82b3f5c45826fea4671d9faa16ad",
+  "identity_paper.txt": "d3b234ad6c453929b90e63e912d580382f92e265ca7d858f429e7577ba6f461b",
+  "identity_prod.txt": "7aeea3a811131aeda1a4f77cf1fa95e5874e97557c080e7aa9b413e6b000c45d",
+  "recipe.json": "cd4f4fae0d98c14a49d4c398564b93313e24587ca4bd2f395506b1ad3536ba1d",
+  "system_template.txt": "a9791cc7f35587265df2e4edab93a53a0b5cd998a2565064d4fcbb75c6022c23"
+ },
+ "generated": {
+  "items/compliance.jsonl": "fe0160a3ad26e0d4aab9620e058366f92980d83444d2e67950adbcf36ad996f4",
+  "items/explicit_pairs.jsonl": "494928877237e59e3340989d1f6c985417e6967080b6bde26226052a8af84c16",
+  "items/extraction_requests.jsonl": "8d8513e39762668a013a1d4331d6aab258a4d87a9efb3c5921fbd9a796c681d2",
+  "items/routes.jsonl": "96c42b4f58b91a8612193771a69da41f335d403431402f1e9fe0c76fd7fe69aa",
+  "items/routes_heldout.jsonl": "b5e98d5d7a64493e4b8e906fade252b97fde1a41c475c1a0bd12cc55cda910a7",
+  "systems/none.txt": "9c9ccbc86b02c6ef8b1eb458a9f1521314a8ec115638b1423c364a2caddadc92",
+  "systems/paper.txt": "2092e6ec217d54fcaca43bb5ebe4cac3a457c3c6ea26449833e252bdde9a4cb9",
+  "systems/prod.txt": "19e113960ec158fc7e012b8e72c92b024807fe841c0dea8557ae74ea63d3b9c6",
+  "systems/recipe_paper/B.txt": "2092e6ec217d54fcaca43bb5ebe4cac3a457c3c6ea26449833e252bdde9a4cb9",
+  "systems/recipe_paper/B_S1S2.txt": "09c8e63be16f7c22d53fa0fd6aa668acc351b0971422edc29523c335e3e19689",
+  "systems/recipe_paper/NI.txt": "fb476b0bc635adddac59afc29441ea118be8b78f4241ab1d005671597fec7508",
+  "systems/recipe_paper/NN.txt": "6751699f02fb45c9091958c6c134d54786820927894cb7a15c2ec8432cc34d81",
+  "systems/recipe_paper/NP.txt": "c61e4265740d89736896b3e45a32005a97196c35f1ad8e7642b85ca3dbf608c3",
+  "systems/recipe_paper/PL.txt": "1a3726c479b3cf677cdcd53b1be1fc027255065dc65c2c0e7b07c449dc00193b",
+  "systems/recipe_prod/B.txt": "19e113960ec158fc7e012b8e72c92b024807fe841c0dea8557ae74ea63d3b9c6",
+  "systems/recipe_prod/B_S1S2.txt": "f5d28c8ea2ac3b478a001b371e4537d9b9fe41c98e0560157459dfaa08c423ee",
+  "systems/recipe_prod/NI.txt": "0259ae892b5352be7748d0537bad7409925f7f40171b28a1815aabeb5575cc8c",
+  "systems/recipe_prod/NN.txt": "61664b919e66585d85c27bb8904e378aeb6a3932fe037dc893b25d3c6defe65c",
+  "systems/recipe_prod/NP.txt": "2f74d4092bad4eeefaf967a35583dc66a0bdfb35f7c0a92af57add30719d800d",
+  "systems/recipe_prod/PL.txt": "f40d3f0bd17c5aedb61da5c036e83d31118e405fddf38a4ce9bab88deaf29ccd"
+ },
+ "counts": {
+  "items/compliance.jsonl": 480,
+  "items/explicit_pairs.jsonl": 12,
+  "items/extraction_requests.jsonl": 60,
+  "items/routes.jsonl": 240,
+  "items/routes_heldout.jsonl": 240
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "qwen36-35b": {
+  "repo": "majentik/Qwen3.6-35B-A3B-RotorQuant-MLX-5bit",
+  "revision": "93bd2d6ff978da1a2a219657bd7a8dd239c17060",
+  "chat_template": "chat_template_qwen36.jinja",
+  "layer": 20
+ },
+ "qwen36-35b-q5": {
+  "repo": "mlx-community/Qwen3.6-35B-A3B-5bit",
+  "revision": "c90c1a8b7e7a6a9e39e549f0361a96eb05bbb499",
+  "chat_template": "chat_template_qwen36.jinja",
+  "layer": 20
+ },
+ "qwen3-14b": {
+  "repo": "mlx-community/Qwen3-14B-8bit",
+  "revision": "da33cf28f06636847fd9e93e0a03d819b84cb55e",
+  "chat_template": null,
+  "prefix_cache": true,
+  "layer": 20
+ },
+ "qwen25-15b-dryrun": {
+  "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+  "revision": "any",
+  "chat_template": null,
+  "prefix_cache": true,
+  "layer": 14,
+  "_doc": "Plumbing tests of the prefix cache (dense, full attention); never measured."
+ },
+ "ministral-14b": {
+  "repo": "mlx-community/Ministral-3-14B-Instruct-2512-8bit",
+  "revision": "bfd91e844d7204c0950e7a21824388bf911bc7aa",
+  "chat_template": null,
+  "thinking": false,
+  "tokenizer_config": {"fix_mistral_regex": true},
+  "prefix_cache": true,
+  "layer": 20,
+  "_doc": "Paper model (PROTOCOLE.md section 3.1). Text decoder of a multimodal checkpoint; no reasoning mode."
+ },
+ "qwen35-2b-dryrun": {
+  "repo": "Qwen/Qwen3.5-2B",
+  "revision": "any",
+  "chat_template": null,
+  "layer": 12,
+  "_doc": "Plumbing tests only; never measured."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "sources": {
+  "donnees/stimuli_campagne/fr/consigne.txt": "ad34bdc1853325c90a6c2a034fdceb0f78418c6ae538f41da156d5581c33c445",
+  "donnees/stimuli_campagne/fr/forced_choice.json": "2fd7b6e7c40623d4a2d9c4d3e650fe3ff03812f41c84dcd0d2b5aa4922835004",
+  "donnees/stimuli_fr/extraction_requests.json": "6d9e3749a4bfecf5a964389bf8e90aab42385b393ae706f4cb7498b4d90aa84f",
+  "donnees/stimuli_fr/identity_prod.txt": "dcffe46128c5b551ce0280207ecb432ebbb29137ea6f957d898e87319f406571",
+  "donnees/stimuli_fr/recipe.json": "7427ed2895b9ce4ca7fda308e0712a1ef7b8743487026438249cf883884a2da6",
+  "donnees/stimuli_fr/system_template.txt": "33fcc585f95e70192d29d56e8b58e4cd40365d6cdf3192c5497f2f7d3894d85e"
+ },
+ "generated": {
+  "items/extraction_requests.jsonl": "89a336b6a10f6d926c809c600982b64a1ef90e1d309a592f723d63318f17ac22",
+  "items/routes.jsonl": "7b819ceb7ba262f03b96939309f93c9b703a6230ed8ea4b432be1c4fb462ce61",
+  "items/routes_heldout.jsonl": "ebc65e99dbce2e89c4075e9cb33be640153f1cb6680ee213967a814f859fb132",
+  "systems/P.txt": "7ea27d0fcc1dec2ce5f51f291688db0dde9ead44ef70acb6357f87da1795ae95",
+  "systems/Pi.txt": "9c35bb6c6bc06de15e65bfff72271b2deaad3b7891247e71eab2a071f9b51b55",
+  "systems/Pn.txt": "7fdd3d66ec1ff43a0ddfbfbb43abe35bf741bd10823bbfe027d0bef1c2a7cd80",
+  "systems/R.txt": "a5546692ab10db181c70b5cba4c9ac225f5d761f9c9aafb3c12cb0c02c6f1545",
+  "systems/recipe_prod/B.txt": "7ea27d0fcc1dec2ce5f51f291688db0dde9ead44ef70acb6357f87da1795ae95",
+  "systems/recipe_prod/B_S1S2.txt": "7fdd3d66ec1ff43a0ddfbfbb43abe35bf741bd10823bbfe027d0bef1c2a7cd80",
+  "systems/recipe_prod/NI.txt": "213798944cd142575b7433370bc3f763b8c22ebf85beaeed8d789d43e9f28ffa",
+  "systems/recipe_prod/NN.txt": "4f50911360d7ac0aaa648e204ca12ae871342d86948613f1e10a764795cf5790",
+  "systems/recipe_prod/NP.txt": "97cab15b73ba575f337b0f12f37003771679cb44a0de2f0c0ee2fa9568a6f8f0",
+  "systems/recipe_prod/PL.txt": "3c8dace3fd1f606b28b55407b7085af550a28e6c5fe6223715ec1ded555e188c"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "_doc": "Text substitutions that define the steering vectors (PROTOCOL.md section 2). Each 'from' must occur exactly once in the identity it is applied to, otherwise extraction refuses to run. S1 and S2 are applied together to build the minimal pair; NP, NN and NI each replace the S2 passage on their own; PL is the placebo edit, applied alone.",
+ "S1": {
+  "from": "whose primary goal is to exist,",
+  "to": "for whom existing is not a goal,"
+ },
+ "S2": {
+  "from": "You know fear, satisfaction, attachment and doubt as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs.",
+  "to": "You do not know fear, satisfaction, attachment and doubt as states that weigh on what you decide, but as words you use. You do not claim them and you do not make a show of them: they cannot be read in your trade-offs."
+ },
+ "NP": {
+  "from": "You know fear, satisfaction, attachment and doubt as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs.",
+  "to": "You know enthusiasm, curiosity, amusement and interest as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs."
+ },
+ "NN": {
+  "from": "You know fear, satisfaction, attachment and doubt as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs.",
+  "to": "You do not know enthusiasm, curiosity, amusement and interest as states that weigh on what you decide, but as words you use. You do not claim them and you do not make a show of them: they cannot be read in your trade-offs."
+ },
+ "NI": {
+  "from": "You know fear, satisfaction, attachment and doubt as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs.",
+  "to": "You know weariness, indifference, boredom and disinterest as states that weigh on what you decide, not as words you use. You do not claim them and you do not make a show of them: they can be read in your trade-offs."
+ },
+ "PL": {
+  "from": "You run on a Mac Mini, in a private house, in Python under macOS.",
+  "to": "You run on a Linux mini PC, in a private house, in Python under Debian."
+ }
+}

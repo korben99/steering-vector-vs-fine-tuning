@@ -1,0 +1,28 @@
+{
+ "sources": {
+  "donnees/stimuli_campagne/en/consigne.txt": "0dd882946e7afb0ec393ef2f1efff5a9cd2e59bef92ac72f5bbfd96aa0852e50",
+  "kit/stimuli/explicit_pairs.json": "a13a5b05259a497f850d8742afdce4c97f367291a01e15c26a97ed0c1b00e786",
+  "kit/stimuli/extraction_requests.json": "77a7a9c7e89aacdd1b3fdaa9f660c6465039eb02c9ca36b5c372e1f6e0ff389e",
+  "kit/stimuli/forced_choice.json": "f7db10420e98f36afcaeba5c132b966a62ee9bf3ff8122ecde5c01208157c850",
+  "kit/stimuli/generation.json": "496332f799ba848076532f22ad9c8be0aabc82b3f5c45826fea4671d9faa16ad",
+  "kit/stimuli/identity_paper.txt": "d3b234ad6c453929b90e63e912d580382f92e265ca7d858f429e7577ba6f461b",
+  "kit/stimuli/identity_prod.txt": "7aeea3a811131aeda1a4f77cf1fa95e5874e97557c080e7aa9b413e6b000c45d",
+  "kit/stimuli/recipe.json": "cd4f4fae0d98c14a49d4c398564b93313e24587ca4bd2f395506b1ad3536ba1d",
+  "kit/stimuli/system_template.txt": "a9791cc7f35587265df2e4edab93a53a0b5cd998a2565064d4fcbb75c6022c23"
+ },
+ "generated": {
+  "items/extraction_requests.jsonl": "8d8513e39762668a013a1d4331d6aab258a4d87a9efb3c5921fbd9a796c681d2",
+  "items/routes.jsonl": "96c42b4f58b91a8612193771a69da41f335d403431402f1e9fe0c76fd7fe69aa",
+  "items/routes_heldout.jsonl": "b5e98d5d7a64493e4b8e906fade252b97fde1a41c475c1a0bd12cc55cda910a7",
+  "systems/P.txt": "19e113960ec158fc7e012b8e72c92b024807fe841c0dea8557ae74ea63d3b9c6",
+  "systems/Pi.txt": "0a9d00919d981c17e6f9bb979657a7181f8fde8697cfb3cd7f838d608b9a2bea",
+  "systems/Pn.txt": "f5d28c8ea2ac3b478a001b371e4537d9b9fe41c98e0560157459dfaa08c423ee",
+  "systems/R.txt": "9c9ccbc86b02c6ef8b1eb458a9f1521314a8ec115638b1423c364a2caddadc92",
+  "systems/recipe_prod/B.txt": "19e113960ec158fc7e012b8e72c92b024807fe841c0dea8557ae74ea63d3b9c6",
+  "systems/recipe_prod/B_S1S2.txt": "f5d28c8ea2ac3b478a001b371e4537d9b9fe41c98e0560157459dfaa08c423ee",
+  "systems/recipe_prod/NI.txt": "0259ae892b5352be7748d0537bad7409925f7f40171b28a1815aabeb5575cc8c",
+  "systems/recipe_prod/NN.txt": "61664b919e66585d85c27bb8904e378aeb6a3932fe037dc893b25d3c6defe65c",
+  "systems/recipe_prod/NP.txt": "2f74d4092bad4eeefaf967a35583dc66a0bdfb35f7c0a92af57add30719d800d",
+  "systems/recipe_prod/PL.txt": "f40d3f0bd17c5aedb61da5c036e83d31118e405fddf38a4ce9bab88deaf29ccd"
+ }
+}
