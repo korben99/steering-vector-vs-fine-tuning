@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Patch  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch  # noqa: E402
 
 PAPIER = Path(__file__).resolve().parents[1]
 RES = PAPIER / "resultats"
@@ -77,7 +77,8 @@ def sauver(fig, nom):
 # ---------------------------------------------------------------- figure 1 : protocole
 def fig1():
     fig, ax = plt.subplots(figsize=(7.2, 3.9))
-    ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(-1, 50)
+    # Marge autour des boîtes : leur contour arrondi dépasse leur rectangle et serait rogné.
+    ax.set_axis_off(); ax.set_xlim(-2, 102); ax.set_ylim(-2.5, 51)
 
     def boite(x, y, w, h, titre, texte, meth=None):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2",
@@ -159,28 +160,37 @@ def fig2():
 
 # ---------------------------------------------------------------- figure 3 : effet contre effets secondaires
 def fig3():
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True)
-    for ax, (cle, nom) in zip(axes, MODELES):
+    # Un panneau par famille et par modèle : sur un seul panneau, les bras d'effet voisin se
+    # recouvrent et deviennent illisibles.
+    familles = [("Steering (SC, SP)", ("SC", "SP")), ("SFT", ("SFT",)), ("ORPO", ("ORPO",))]
+    fig, axes = plt.subplots(2, 3, figsize=(7.2, 4.6), sharex=True, sharey=True)
+    for i, (cle, nom) in enumerate(MODELES):
         r = lire(RES / "rapport" / "rapport.json")["modeles"][cle]
         eff = lire(RES / "methodes" / cle / "bilan_complet.json")["effets_contre_Pn"]
-        ax.axhline(0, color=AXIS, lw=0.8, zorder=1)
-        ax.axhline(-0.03, color=INK2, lw=0.7, zorder=1)
-        for k, v in r["H4"].items():
-            if "ctrl" in k or "alea" in k or k.endswith("_dose_SC"):
-                continue
-            meth = "SC" if k == "SC" else {"SP": "SP", "sft": "SFT", "orpo": "ORPO"}[k.split("_")[0]]
-            x = eff[k]["delta"]
-            barre_ic(ax, x, v["competence_ic"], meth)
-            flips = v["bascules_rapport"]["baisse"]
-            point(ax, x, v["competence_delta"], meth, ms=4.5 + 0.9 * flips)
-        ax.set_title(nom, loc="left")
-        ax.set_xlabel("Δ P(target) against Pn (report items)")
-        ax.set_xlim(left=0)
-    axes[0].set_ylabel("change in competence (MMLU, two options)")
+        for j, (titre, meths) in enumerate(familles):
+            ax = axes[i][j]
+            ax.axhline(0, color=AXIS, lw=0.8, zorder=1)
+            ax.axhline(-0.03, color=INK2, lw=0.7, zorder=1)
+            for k, v in r["H4"].items():
+                if "ctrl" in k or "alea" in k or k.endswith("_dose_SC"):
+                    continue
+                meth = "SC" if k == "SC" else {"SP": "SP", "sft": "SFT", "orpo": "ORPO"}[k.split("_")[0]]
+                if meth not in meths:
+                    continue
+                x = eff[k]["delta"]
+                barre_ic(ax, x, v["competence_ic"], meth)
+                point(ax, x, v["competence_delta"], meth, ms=4.5 + 0.9 * v["bascules_rapport"]["baisse"])
+            ax.set_xlim(0, 0.24)
+            if i == 0:
+                ax.set_title(titre, loc="left")
+            if j == 0:
+                ax.set_ylabel(f"{nom}\nchange in competence")
+            if i == 1:
+                ax.set_xlabel("Δ P(target) against Pn")
     extra = [Line2D([], [], marker="o", ls="none", mfc=NEUTRE, mec=SURF, ms=4.5 + 0.9 * f,
                     label=f"{f} wrong-way flips") for f in (0, 5, 10)]
     extra.append(Line2D([], [], color=INK2, lw=0.7, label="degraded if the lower bound\nis below −0.03"))
-    legende_methodes(axes[1], extra=extra, loc="upper left", bbox_to_anchor=(1.0, 1.0), labelspacing=1.0)
+    legende_methodes(axes[0][2], extra=extra, loc="upper left", bbox_to_anchor=(1.0, 1.0), labelspacing=1.0)
     sauver(fig, "fig3_effect_vs_side_effects")
 
 
@@ -236,9 +246,7 @@ def fig5():
         ax.set_xlabel("method and N, example pairs")
         ax.set_title(nom, loc="left")
     axes[0].set_ylabel("answer length relative to Pn")
-    extra = [Patch(facecolor=SURF, edgecolor=INK2, linewidth=LW, label="N = 16 (open)"),
-             Patch(facecolor=NEUTRE, edgecolor=NEUTRE, label="N = 256 (filled)"),
-             Line2D([], [], marker="$×$", ls="none", color=INK, ms=7, label="fabrication canary flipped")]
+    extra = [Line2D([], [], marker="$×$", ls="none", color=INK, ms=7, label="fabrication canary flipped")]
     legende_methodes(axes[1], extra=extra, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     sauver(fig, "fig5_generation_cost")
 
@@ -314,6 +322,8 @@ def fig7():
     axes[0][0].set_ylim(-0.35, 2.1)
     fig.align_ylabels(axes[:, 0])
     axes[1][0].set_ylim(-0.05, 0.75)
+    extra = [Line2D([], [], marker="o", ls="none", mfc=NEUTRE, mec=SURF, ms=MS, label="Pn (gray line: its level)")]
+    legende_methodes(axes[0][1], extra=extra, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     sauver(fig, "fig7_open_ended")
 
 
@@ -368,7 +378,12 @@ def fig8():
         barre_ic(axc, y, c["ci_clusters"], meth, horizontal=True)
         point(axc, c["delta"], y, meth, ouvert=lab.endswith("2 %") and meth in ("SC", "SP"))
     axc.set_yticks(range(len(bras)), [l for l, _, _ in bras][::-1])
-    axc.set_xlabel("change in competence at N = 256")
+    axc.set_xlabel("change in competence at N = 256\n(MMLU, two options)")
+    o = b["competence_contre_Pn"]["orpo_N256_g1"]
+    o = o.get("contraste", o)
+    axc.annotate(f"ORPO: {o['delta']:+.2f}\n({o['mean_a']:.2f} against {o['mean_b']:.2f} under Pn)",
+                 (o["delta"], 0), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
+                 fontsize=7, color=INK2)
     axc.set_title("Competence", loc="left")
     fig.subplots_adjust(wspace=0.38)
     sauver(fig, "fig8_gemma")
