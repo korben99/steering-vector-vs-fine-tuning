@@ -11,7 +11,7 @@ itself (items, systems, methods, criteria) lives outside the kit:
 
 | What | Where |
 |---|---|
-| Pre-registered protocol of the campaign (French) | `../protocoles/PROTOCOLE.md` |
+| Pre-specified protocol of the campaign (French) | `../protocoles/PROTOCOLE.md` |
 | Campaign stimuli, systems and items (EN, FR, DE) | `../donnees/stimuli_campagne/`, `../donnees/campagne/` |
 | Calibrated-steering phrase pairs | `../donnees/stimuli_calibre/` |
 | Competence bench (MMLU, two options) | `../donnees/campagne/en/items/competence.jsonl` |

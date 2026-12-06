@@ -2,8 +2,8 @@
 
 Sébastien Viou, 2026.
 
-Code, inputs and pre-registered protocol of the paper *Steering Moves Cleaner, Fine-Tuning Moves
-Further: A Pre-Registered Comparison of Activation Steering, SFT and ORPO at Equal Information*
+Code, inputs and pre-specified protocol of the paper *Steering Moves Cleaner, Fine-Tuning Moves
+Further: Activation Steering, SFT and ORPO Compared at Equal Information*
 [AUTHOR: link to arXiv / Zenodo].
 
 The question: with the same information (N example pairs, N = 16, 64, 256), does activation
@@ -22,7 +22,7 @@ replication on Gemma 4 31B, in the opposite direction, on an NVIDIA H100 with Py
 
 | Path | Content |
 |---|---|
-| `protocoles/PROTOCOLE.md` | Pre-registered protocol (French). Hypotheses and criteria (§2), example pairs (§4), methods (§6), statistics (§8), scenarios (§9), languages (§10), run order (§11), deviations (§13) |
+| `protocoles/PROTOCOLE.md` | Pre-specified protocol (French). Hypotheses and criteria (§2), example pairs (§4), methods (§6), statistics (§8), scenarios (§9), languages (§10), run order (§11), deviations (§13) |
 | `protocoles/PRECONF_CALIBRE.md`, `PRECONF_LANGUE.md`, `COMPETENCES.md` | Calibrated-steering method, one vector per language, competence bench |
 | `kit/` | The instrument: model loading, chat prompt, residual-stream steering hook, forced-choice measurement, statistics (`kit/README.md`) |
 | `scripts/` | One script per protocol step and one `run_*.sh` launcher per step (`scripts/README.md`) |

@@ -360,7 +360,7 @@ def fig8():
     ax.set_ylabel("decrease in P(target) against Pn\n(mean of the seeds)")
     ax.legend(handles=[Line2D([], [], marker="s", ls="none", mfc=COL["SP"], mec=SURF, ms=MS, label="8 % dose"),
                        Line2D([], [], marker="s", ls="none", mfc=SURF, mec=COL["SP"], mew=LW, ms=MS,
-                              label="2 % dose (pre-registered rule)")],
+                              label="2 % dose (pre-specified rule)")],
               loc="center right", bbox_to_anchor=(1.0, 0.3))
     ax.set_title("Gemma 4 31B, installing indifference", loc="left")
 
