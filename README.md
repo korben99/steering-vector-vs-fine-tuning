@@ -4,7 +4,7 @@ Sébastien Viou, 2026.
 
 Code, inputs and pre-specified protocol of the paper *Steering Moves Cleaner, Fine-Tuning Moves
 Further: Activation Steering, SFT and ORPO Compared at Equal Information*
-[AUTHOR: link to arXiv / Zenodo].
+([doi.org/10.5281/zenodo.24905151](https://doi.org/10.5281/zenodo.24905151)).
 
 The question: with the same information (N example pairs, N = 16, 64, 256), does activation
 steering orient a behaviour better than SFT and ORPO? Four methods are compared, each read
