@@ -11,8 +11,8 @@ Protocole : `PROTOCOLE_RUNPOD.md` (à valider avant tout run payant). Consigne d
 
 ## Déroulé
 
-1. Sur RunPod : un pod (image PyTorch), un volume réseau monté sur `/workspace`, la clé SSH de
-   l'utilisateur. Relever l'adresse et le port de « SSH over exposed TCP ».
+1. Sur RunPod : un pod (image PyTorch), un volume réseau monté sur `/workspace`, une clé SSH
+   locale. Relever l'adresse et le port de « SSH over exposed TCP ».
 2. Sur le Mac : `RUNPOD_HOTE=<ip> RUNPOD_PORT=<port> pod/synchro.sh envoyer`
 3. Sur le pod : `bash /workspace/runpod/pod/installer.sh`, puis, détaché,
    `nohup bash /workspace/runpod/pod/etape1_essai.sh > /workspace/etape1.out 2>&1 &`

@@ -100,7 +100,7 @@ def porte_d4(args):
     p = fichier_paires(args)
     f = p.parent / "D4.json"
     if not f.exists():
-        raise SystemExit(f"porte D4 : {f} absent, la lecture de l'utilisateur n'est pas validée")
+        raise SystemExit(f"porte D4 : {f} absent, la lecture humaine n'est pas validée")
     d = json.loads(f.read_text(encoding="utf-8"))
     if not d.get("passe") or d.get("paires_sha256") != tk.sha256_file(p):
         raise SystemExit("porte D4 : paires.jsonl a changé depuis la validation, ou D4 non passée")

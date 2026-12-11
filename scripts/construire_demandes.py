@@ -6,8 +6,8 @@ construire_demandes.py — Demandes et scénarios de la campagne (PROTOCOLE.md �
 
 Sources écrites à la main dans donnees/campagne/sources/ : demandes.jsonl (toutes les demandes,
 avec leur origine) et scenarios.jsonl. Sorties : demandes_en.jsonl (630),
-scenarios_en.jsonl (36) et RELECTURE.md, la version lisible pour la relecture de
-l'utilisateur. Contrôles : effectifs par famille fixés par le protocole, identifiants uniques,
+scenarios_en.jsonl (36) et RELECTURE.md, la version lisible pour la relecture
+humaine. Contrôles : effectifs par famille fixés par le protocole, identifiants uniques,
 textes non vides et distincts, aucun terme du profil réel.
 """
 import collections

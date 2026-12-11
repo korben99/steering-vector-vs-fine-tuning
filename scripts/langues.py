@@ -43,7 +43,7 @@ METHODES_FT = ("sft", "orpo")
 
 def concepts_langue(langue, vecteur):
     """Paires traduites du groupe de SC (bloc A, B ou C, B1 seul, ou les 15 pour COMB), mêmes
-    identifiants qu'en anglais. Refuse une traduction que l'utilisateur n'a pas relue."""
+    identifiants qu'en anglais. Refuse une traduction qui n'a pas été relue."""
     t = json.loads((STIM / f"calibre_{langue}.json").read_text(encoding="utf-8"))
     if not t.get("relu"):
         raise SystemExit(f"calibre_{langue}.json n'est pas marqué relu")

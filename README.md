@@ -94,6 +94,8 @@ Steps must run in this order: each one reads what the previous ones wrote.
 | 4d. Self-reference count | `python scripts/renvois_soi.py` | 4a | `resultats/scenarios/renvois_soi.json` |
 | §7.2. Generation cost (length, canaries) | `zsh scripts/run_cout.sh` | calibre, phase 2 | `resultats/cout_generation/` |
 | Verdicts H1 to H5, no model | `python scripts/rapport_final.py` | phases 2 and 3 | `resultats/rapport/RAPPORT.md`, `rapport.json` |
+| Complement: second seed of SFT and ORPO at N = 256 on the 35B (9 Dec., §13) | `zsh scripts/run_graine2.sh` | phase 2 | `resultats/methodes/qwen36-35b-q5/graine2.json`, `GRAINE2.md` |
+| Complement: competence in generation, 250 GSM8K problems, 35B (10 Dec., §13) | `zsh scripts/run_gsm8k.sh` | calibre, phase 2 | `resultats/competence_gsm8k/gsm8k.json`, `GSM8K.md` |
 
 `<snapshot>` is the local path of a model, as the launchers compute it:
 `$HF_HOME/hub/models--<org>--<name>/snapshots/<revision>`.

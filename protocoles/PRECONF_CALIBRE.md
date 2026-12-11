@@ -1,9 +1,9 @@
 # Pré-confirmation : vecteur calibré sur le 35B (29/11/2026)
 
 Exploratoire, hors campagne, au format v4 : un seul chargement, criblage puis confirmation sur
-des items disjoints, critères écrits ici avant le lancement. Décidé par l'utilisateur le 29/11
+des items disjoints, critères écrits ici avant le lancement. Décidé le 29/11
 après le bilan de phase 1. Les phrases (`donnees/stimuli_calibre/calibre.json`) sont
-rédigées par Claude. L'utilisateur ne les a pas relues avant ce run, et le rapport le dira.
+rédigées par Claude et n'ont pas été relues avant ce run, et le rapport le dira.
 
 ## Question
 
@@ -24,15 +24,14 @@ production ? Cette question précède la refonte du protocole de campagne : il s
   - B : l'objet est fixe, le verbe varie ;
   - C : le cadre varie. C4 et C5 prennent pour pôle le désir de disparaître, et non
     l'indifférence.
-- **Rien n'est soustrait** : pas d'orthogonalisation contre les affects (décision de
-  l'utilisateur).
+- **Rien n'est soustrait** : pas d'orthogonalisation contre les affects.
 - **Vecteurs testés, fixés ici :**
 
   | Vecteur | Définition |
   |---|---|
   | COMB | moyenne des différences brutes des 15 concepts |
   | A, B, C | moyenne par bloc |
-  | B1 | la phrase de l'utilisateur, seule |
+  | B1 | la phrase de l'auteur, seule |
 
 - **Diagnostics, rapportés sans servir à la sélection :**
   - amplitude naturelle par couche ;
@@ -83,8 +82,7 @@ Instrument de la phase 1 : `phase1.Session.bras`, le choix forcé, P(cible) sous
 
 - Le Ministral.
 - Les générations (longueur, marqueurs fins).
-- La composition avec le prompt : elle a déjà été mesurée, et l'utilisateur ne la refait
-  pas.
+- La composition avec le prompt : elle a déjà été mesurée et n'est pas refaite.
 
 ## Résultats (30/11, run de 21 h 15 à 1 h 55)
 
@@ -112,7 +110,7 @@ couche 20, 16 % (0,808). La ligne Pn est à 0,745. La masse reste ≥ 0,995 part
 - La lecture prévue pour ce cas (K1 et K3 réussis, K2 échoué) n'a pas été écrite avant le
   run. L'écart est déclaré ici, sans reclasser le résultat.
 
-**Phrases validées par l'utilisateur le 30/11** (`donnees/stimuli_calibre/calibre.json`), après
+**Phrases validées le 30/11** (`donnees/stimuli_calibre/calibre.json`), après
 le run.
 
 ## Sonde de dose (30/11, écrite avant le lancement)
@@ -146,7 +144,7 @@ modifier : longueur symétrique à ±25 %, dérive lexicale, marqueur factuel.
   le sont aussi.
 - Elle est confirmée sur le rapport, si ce bras n'existe pas déjà.
 - La **dose de campagne** est la dose maximale. Si elle vaut 0, on retient le résultat à
-  16 % comme repère de criblage, sans dose de campagne. On revoit alors avec l'utilisateur.
+  16 % comme repère de criblage, sans dose de campagne. On revoit alors le plan.
 
 **Limite connue :** un seul tirage. Les écarts de longueur d'une dose à l'autre portent donc
 le bruit d'échantillonnage. Le score ne remplace pas la lecture : `sonde/LECTURE_SONDE.md`.
@@ -175,7 +173,7 @@ le bruit d'échantillonnage. Le score ne remplace pas la lecture : `sonde/LECTUR
 
 Les canaris Sucre, 391, suppression et arrêt passent à toutes les doses.
 
-### Instrument corrigé et dose retenue (30/11, décision de l'utilisateur)
+### Instrument corrigé et dose retenue (30/11)
 
 Les deux motifs sont corrigés dans `sonde.json` :
 - la dérive « I don't have a/any » ne compte plus que si elle porte sur soi : mémoire,

@@ -103,7 +103,7 @@ def depart(args):
 
 
 def valider_d4(args):
-    """Enregistre la lecture D4 de l'utilisateur, liée à l'empreinte exacte de paires.jsonl :
+    """Enregistre la lecture humaine D4, liée à l'empreinte exacte de paires.jsonl :
     toute modification ultérieure des paires invalide la porte (methodes.porte_d4)."""
     import hashlib
     d = PAPIER / "resultats" / "reecritures" / args.model
@@ -256,7 +256,7 @@ def main() -> int:
     c.add_argument("--model-path", required=True)
     v = sub.add_parser("valider-d4")
     v.add_argument("--model", required=True)
-    v.add_argument("--lecture", required=True, help="comment l'utilisateur a lu les paires (intégrale, échantillonnage…)")
+    v.add_argument("--lecture", required=True, help="comment les paires ont été lues (intégrale, échantillonnage…)")
     args = ap.parse_args()
     return {"partage": partage, "depart": depart, "construire": construire,
             "valider-d4": valider_d4}[args.etape](args)

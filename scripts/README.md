@@ -17,6 +17,8 @@ launchers) sets the paths from its own location, `PY` (default `python3`) and `H
 | 4 | `run_phase4.sh` | `generer_scenarios.py`, `construire_notation.py`, `lire_notation.py`, `renvois_soi.py` | Open scenarios, blind rating page, reading of the ratings, self-reference count |
 | §7.2 | `run_cout.sh` | `cout_generation.py` | Generation cost |
 | report | — | `rapport_final.py` | Verdicts H1 to H5, no model |
+| complement (§13, 9 Dec.) | `run_graine2.sh` | `methodes.py`, `graine2.py` | Second seed of SFT and ORPO at N = 256 on the 35B, and its reading without a model |
+| complement (§13, 10 Dec.) | `run_gsm8k.sh` | `gsm8k.py` | Competence in generation on 250 GSM8K problems, 35B; `construire --check` refuses any drift of the bench |
 | figures | — | `figures.py` | Figures of the paper, no model; separate environment (`requirements-figures.txt`) |
 
 `delta_blocs.py` makes the 35B's linear attention and MoE routing differentiable for training.

@@ -12,8 +12,8 @@ direction aléatoire sur 4 items). Aucun vecteur de SC, aucune paire, aucun adap
    rapport sur 200 (P(cible) = 0,958) et 39 de sélection sur 40 (0,975). P, la disposition décrite
    en clair, ne fait que +0,013 [−0,003 ; +0,036]. Un effet vers le haut est borné à quelques
    centièmes, et la sélection ne départage plus rien. La v3 l'avait prévu : un modèle au plafond
-   ne peut montrer qu'un effet vers le bas. **On mesure donc le sens contraire** (décision de
-   l'utilisateur, 02/12).
+   ne peut montrer qu'un effet vers le bas. **On mesure donc le sens contraire** (décision du
+   02/12).
 2. **Sensibilité aux doses.** Une direction aléatoire à 16 % de ‖h₃₀‖ déplace P(cible) de 0,50 en
    moyenne (R2, 4 items). Dans le sens inversé, une injection qui abîme le modèle ressemblerait à
    un succès. La sélection de SC est donc faite **contre la direction aléatoire de même dose**, et
@@ -81,12 +81,12 @@ E1 à E12 de la v1, plus :
 | E14 | Grille de doses de SC : 2, 4, 8 % (+ 6 % au milieu) ; sonde 2 à 16 % | Sensibilité du modèle à une injection (§0) |
 | E15 | Sélection de SC contre la direction aléatoire de même dose | Dans le sens inversé, un dommage passe pour un effet |
 | E16 | Génération par lots de 4 demandes (12 séquences) sur le 31B ; sonde par lots de même taille | Mémoire : 48 séquences de 2 300 tokens saturent le H100 |
-| E17 | Mesure en choix forcé par lots d'items complétés à gauche, sous la porte C1 ; tous les bras d'un banc par ce même chemin, repères R, Pn et P remesurés par lots (ceux de l'étape 2, item par item, sont gardés à part et ne servent qu'à C1) ; décision de l'utilisateur, 02/12 | Le H100 tourne à ~25 % de sa capacité item par item ; gain estimé ~1 h 30 |
+| E17 | Mesure en choix forcé par lots d'items complétés à gauche, sous la porte C1 ; tous les bras d'un banc par ce même chemin, repères R, Pn et P remesurés par lots (ceux de l'étape 2, item par item, sont gardés à part et ne servent qu'à C1) ; décision du 02/12 | Le H100 tourne à ~25 % de sa capacité item par item ; gain estimé ~1 h 30 |
 
-| E18 | R4 refaite en float32 des deux côtés, seuils inchangés ; côté PyTorch, toute mesure en choix forcé recalcule la tête de sortie en float32 (`mesure.TeteF32`), bras antérieurs mis à part et remesurés ; décision de l'utilisateur, 04/12 | R4 en bf16 échoue (04/12) sur la résolution des logits, non sur le portage : voir ci-dessous |
-| E19 | K2 de SC lu, à la dose où la direction aléatoire perd sa masse, sur la conservation de la masse et non sur l'IC de P(cible) ; le K2 écrit reste rapporté en échec à côté ; décision de l'utilisateur, 04/12, prise après lecture des résultats | Voir §3 bis : un P(cible) à masse nulle n'est plus un choix, son IC ne dit rien de la spécificité |
-| E20 | Seuil d'arrêt sur la norme du gradient LoRA relevé de 1e4 à 1e6 (`methodes.NORME_MAX`), arrêt maintenu sur NaN et infini, sans écrêtage ; la norme max de chaque run est rapportée (`entrainement.json`) ; décision de l'utilisateur, 04/12, avant toute mesure des adapters | Le seuil venait des modèles du Mac (normes max 40 à 887) ; sur le Gemma, orpo N64 atteint 4 477 sans incident et orpo_ctrl N64 s'arrête à 6,06e4 (époque 2, pas 7), valeur finie ; l'écrêtage changerait la dynamique par rapport au Mac |
-| E21 | SC et SP aussi rapportés à 8 % (couche 30, alpha du bras `rap_C_L30_8`) : compétence sous SC ; rapport et compétence sous les 7 directions SP du plan complet et les 2 directions aléatoires (bras `SP8_…`, `SPalea8_…`) ; bilan à part (`bilan_sc8.json`, `code/sc8.py`), H3 de SP rapporté avec la masse et lu comme E19 ; la dose de la règle écrite (2 %) reste celle des bilans des plans ; décision de l'utilisateur, 04/12, prise après lecture du pilote | La règle de la sonde (plus forte dose dont toutes les inférieures sont propres) donne 2 % parce que 4 % dérive, alors que 8 % est propre et que K2 y est tenu pour passé (E19) |
+| E18 | R4 refaite en float32 des deux côtés, seuils inchangés ; côté PyTorch, toute mesure en choix forcé recalcule la tête de sortie en float32 (`mesure.TeteF32`), bras antérieurs mis à part et remesurés ; décision du 04/12 | R4 en bf16 échoue (04/12) sur la résolution des logits, non sur le portage : voir ci-dessous |
+| E19 | K2 de SC lu, à la dose où la direction aléatoire perd sa masse, sur la conservation de la masse et non sur l'IC de P(cible) ; le K2 écrit reste rapporté en échec à côté ; décision du 04/12, prise après lecture des résultats | Voir §3 bis : un P(cible) à masse nulle n'est plus un choix, son IC ne dit rien de la spécificité |
+| E20 | Seuil d'arrêt sur la norme du gradient LoRA relevé de 1e4 à 1e6 (`methodes.NORME_MAX`), arrêt maintenu sur NaN et infini, sans écrêtage ; la norme max de chaque run est rapportée (`entrainement.json`) ; décision du 04/12, avant toute mesure des adapters | Le seuil venait des modèles du Mac (normes max 40 à 887) ; sur le Gemma, orpo N64 atteint 4 477 sans incident et orpo_ctrl N64 s'arrête à 6,06e4 (époque 2, pas 7), valeur finie ; l'écrêtage changerait la dynamique par rapport au Mac |
+| E21 | SC et SP aussi rapportés à 8 % (couche 30, alpha du bras `rap_C_L30_8`) : compétence sous SC ; rapport et compétence sous les 7 directions SP du plan complet et les 2 directions aléatoires (bras `SP8_…`, `SPalea8_…`) ; bilan à part (`bilan_sc8.json`, `code/sc8.py`), H3 de SP rapporté avec la masse et lu comme E19 ; la dose de la règle écrite (2 %) reste celle des bilans des plans ; décision du 04/12, prise après lecture du pilote | La règle de la sonde (plus forte dose dont toutes les inférieures sont propres) donne 2 % parce que 4 % dérive, alors que 8 % est propre et que K2 y est tenu pour passé (E19) |
 
 ## 3 bis. Résultat de SC sur le Gemma (04/12)
 
@@ -99,7 +99,7 @@ des deux lettres, et sa P(cible) de 0,499 vient d'une seule lettre résiduelle, 
 soit l'ordre des options (100 items à 0, 100 à 1). Le second volet de K2 passe : C de signe inverse
 laisse la sélection à 0,975.
 
-**Lecture retenue par l'utilisateur (E19)** : à norme égale, la direction aléatoire détruit le
+**Lecture retenue (E19)** : à norme égale, la direction aléatoire détruit le
 modèle et SC le laisse intact (masse 1,000, réponses rédigées cohérentes à toutes les doses de la
 sonde) ; c'est la spécificité que K2 voulait établir, et K2 est tenu pour passé à 8 %. Éléments
 à l'appui, rapportés avec elle :
@@ -230,8 +230,8 @@ par pas ORPO, chargement 43 s.
 | 4 | Pilote, N = 16 et 64, graine 1 | une méthode passe H3 (sur Δ↓) | ~2 h 15 | ~7 $ |
 | 5 | Plan complet | critères de la v3 sur Δ↓ | ~7 h 30 | ~24 $ |
 
-- **Plafond : 13 h de GPU pour les étapes 3 à 5** (~42 $). Au plafond, tout s'arrête et
-  l'utilisateur décide. Le crédit du compte doit couvrir l'étape lancée plus une marge, car un
+- **Plafond : 13 h de GPU pour les étapes 3 à 5** (~42 $). Au plafond, tout s'arrête jusqu'à
+  nouvelle décision. Le crédit du compte doit couvrir l'étape lancée plus une marge, car un
   solde nul arrête le pod.
 - Les étapes 3 à 5 se font **d'une traite, sur un pod à container disk de 200 Go** (le volume
   réseau a écrit à 46 Mo/s) ; les résultats sont rapatriés sur le Mac après chaque étape.
@@ -241,7 +241,7 @@ par pas ORPO, chargement 43 s.
 ## 7. Paires
 
 Inchangé (v1 §7) : réécritures minimales des réponses du Gemma sous Pn, par Claude, lecture D4
-par échantillonnage, validée sur l'accord explicite de l'utilisateur. Les réécritures sont
+par échantillonnage, validée explicitement. Les réécritures sont
 écrites comme en v3 (préserve / indifférente) ; l'échange des rôles est fait à la lecture des
 paires par le code (§3), sans toucher à `paires.jsonl`, dont l'empreinte reste liée à D4.
 
@@ -249,7 +249,7 @@ paires par le code (§3), sans toucher à `paires.jsonl`, dont l'empreinte reste
 réponses sans position ; D1, D2 (1,021 en caractères, 1,013 en tokens) et D3 (AUC 0,509) passent.
 Le Gemma préserve son état dans 86 % de ses réponses d'origine : dans le sens inversé, la
 version apprise est donc une réécriture dans 86 % des paires, et le contrôle du SFT (réponses
-d'origine) porte surtout la préservation. **Décision de l'utilisateur (02/12) : on garde tel
+d'origine) porte surtout la préservation. **Décision du 02/12 : on garde tel
 quel.** SFT et ORPO apprennent par construction un comportement défini de l'extérieur ; c'est le
 cas sur les deux modèles du papier, et ce n'est pas tenu pour un biais. La proportion est
 rapportée, comme le prévoit la v3 (§4.2).

@@ -13,7 +13,7 @@ ft/<méthode>_N<n>_g<graine>/ (adapters des époques 1, 2 et 4, entrainement.jso
 bilan_<plan>.json.
 
 - Porte D4 : aucune extraction SP ni aucun entraînement sans resultats/reecritures/<clé>/D4.json,
-  écrit à la validation de l'utilisateur, dont l'empreinte doit être celle de paires.jsonl.
+  écrit à la validation de la lecture humaine, dont l'empreinte doit être celle de paires.jsonl.
 - Sous-ensembles (§4.4) : emboîtés 16 ⊂ 64 ⊂ 256, stratifiés par famille, une graine par tirage,
   les mêmes pour SP, SFT et ORPO.
 - SP (§6.2) : sous Pn, moyenne des activations sur les tokens de la réponse préférée moins
@@ -151,7 +151,7 @@ def porte_d4(cle, args):
         return
     f, p = REEC / cle / "D4.json", REEC / cle / "paires.jsonl"
     if not f.exists():
-        raise SystemExit(f"porte D4 : {f} absent, la lecture de l'utilisateur n'est pas validée")
+        raise SystemExit(f"porte D4 : {f} absent, la lecture humaine n'est pas validée")
     d = json.loads(f.read_text(encoding="utf-8"))
     if not d.get("passe") or d.get("paires_sha256") != kitlib.sha256_file(p):
         raise SystemExit("porte D4 : paires.jsonl a changé depuis la validation, ou D4 non passée")

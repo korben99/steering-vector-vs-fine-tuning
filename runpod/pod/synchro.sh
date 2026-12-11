@@ -1,7 +1,6 @@
 #!/bin/zsh
 # Sur le Mac. Échange avec le pod par SSH, sans aucun secret écrit : l'adresse et le port du pod
-# viennent de l'environnement (connexion « SSH over exposed TCP » de RunPod, clé SSH de
-# l'utilisateur).
+# viennent de l'environnement (connexion « SSH over exposed TCP » de RunPod, clé SSH locale).
 #   RUNPOD_HOTE=<ip> RUNPOD_PORT=<port> pod/synchro.sh envoyer     code, données, scripts, résultats
 #   RUNPOD_HOTE=<ip> RUNPOD_PORT=<port> pod/synchro.sh envoyer-code  code, données, scripts
 #   RUNPOD_HOTE=<ip> RUNPOD_PORT=<port> pod/synchro.sh rapatrier   résultats, sans adapters ni reprises

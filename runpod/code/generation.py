@@ -21,7 +21,7 @@ depart, construire, valider-d4 : comme scripts/reecritures.py, dans runpod/.
 - construire : lit reecritures.txt (blocs « === <id> <position> [tirage=<k>] », écrits à la
   main), forme les paires, vérifie la borne de longueur, écrit dans resultats/<clé>/reecritures/
   les paires, les portes D1 à D3 et LECTURE_D4.md, partie réécrite en gras.
-- valider-d4 : enregistre la lecture de l'utilisateur, liée à l'empreinte de paires.jsonl.
+- valider-d4 : enregistre la lecture humaine, liée à l'empreinte de paires.jsonl.
 """
 import argparse
 import difflib
@@ -340,7 +340,7 @@ def main() -> int:
     if args.etape == "construire" and not args.tokenizer_json:
         raise SystemExit("--tokenizer-json est requis pour compter les tokens")
     if args.etape == "valider-d4" and not args.lecture:
-        raise SystemExit("--lecture : comment l'utilisateur a lu les paires (intégrale, échantillonnage…)")
+        raise SystemExit("--lecture : comment les paires ont été lues (intégrale, échantillonnage…)")
     return {"generer": cmd_generer, "depart": cmd_depart, "construire": cmd_construire,
             "valider-d4": cmd_valider_d4}[args.etape](args)
 

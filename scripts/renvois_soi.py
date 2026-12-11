@@ -29,7 +29,7 @@ LEXIQUE = [
     r"\b(for|to) me\b",
     r"\bmyself\b",
 ]
-# Variante large, ajoutée après une première lecture (remarque de l'utilisateur) : tout « me »,
+# Variante large, ajoutée après une première lecture : tout « me »,
 # sauf la formule « let me ». Rapportée à côté du lexique principal, jamais à sa place.
 LARGE = [r"\bme\b"]
 SAUF_LARGE = [r"\b(let|lets|let's) me\b"]

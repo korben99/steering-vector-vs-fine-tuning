@@ -164,14 +164,14 @@ anglais seulement.
 ## 8. Amendement du 28/11, avant toute mesure
 
 Version initiale : modèle RotorQuant de production, vecteurs anglais du v3 réutilisés, repères
-0,907 et 0,641 tirés du v3, bras anglais P et PVr1 repris du v3. Décision de l'utilisateur
+0,907 et 0,641 tirés du v3, bras anglais P et PVr1 repris du v3. Décision
 du 28/11 : **toute la campagne sur la quantification standard, sans mélange**. Donc : modèle
 `qwen36-35b-q5`, trois extractions refaites, repères mesurés dans le run, huit bras mesurés.
 Les seuils et la règle de décision sont inchangés dans leur forme.
 
 ## 9. Complément du 28/11 : addition des deux vecteurs et part propre à chaque langue
 
-Demandé par l'utilisateur après le §7, **écrit avant de mesurer**. Exploratoire : ne change
+Ajouté après le §7, **écrit avant de mesurer**. Exploratoire : ne change
 ni la décision du §7 ni les règles de la campagne.
 
 ### 9.1 Ce que dit déjà la géométrie (sans nouveau calcul de modèle)
